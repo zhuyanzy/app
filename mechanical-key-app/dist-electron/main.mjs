@@ -5,6 +5,7 @@ const __filename$1 = fileURLToPath(import.meta.url);
 const __dirname$1 = path.dirname(__filename$1);
 let mainWindow = null;
 let tray = null;
+let isQuiting = false;
 const createWindow = () => {
   mainWindow = new BrowserWindow({
     width: 480,
@@ -27,7 +28,7 @@ const createWindow = () => {
     mainWindow.loadFile(path.join(__dirname$1, "../dist/index.html"));
   }
   mainWindow.on("close", (event) => {
-    if (!app.isQuiting) {
+    if (!isQuiting) {
       event.preventDefault();
       mainWindow == null ? void 0 : mainWindow.hide();
     }
@@ -58,7 +59,7 @@ const createTray = () => {
     {
       label: "退出",
       click: () => {
-        app.isQuiting = true;
+        isQuiting = true;
         app.quit();
       }
     }
@@ -80,7 +81,7 @@ ipcMain.handle("minimize-to-tray", () => {
   mainWindow == null ? void 0 : mainWindow.hide();
 });
 ipcMain.handle("close-app", () => {
-  app.isQuiting = true;
+  isQuiting = true;
   app.quit();
 });
 app.whenReady().then(() => {
