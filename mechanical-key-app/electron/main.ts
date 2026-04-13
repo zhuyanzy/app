@@ -1,8 +1,13 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage } = require('electron')
-const path = require('path')
+import { app, BrowserWindow, Tray, Menu, ipcMain, nativeImage } from 'electron'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-let mainWindow: typeof BrowserWindow | null = null
-let tray: typeof Tray | null = null
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+let mainWindow: BrowserWindow | null = null
+let tray: Tray | null = null
+let isQuiting = false
 
 const createWindow = () => {
   mainWindow = new BrowserWindow({
@@ -27,8 +32,8 @@ const createWindow = () => {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'))
   }
 
-  mainWindow.on('close', (event: any) => {
-    if (!(app as any).isQuiting) {
+  mainWindow.on('close', (event) => {
+    if (!isQuiting) {
       event.preventDefault()
       mainWindow?.hide()
     }
@@ -54,7 +59,7 @@ const createTray = () => {
       label: '窗口置顶',
       type: 'checkbox',
       checked: false,
-      click: (menuItem: any) => {
+      click: (menuItem) => {
         mainWindow?.setAlwaysOnTop(menuItem.checked)
       }
     },
@@ -62,7 +67,7 @@ const createTray = () => {
     {
       label: '退出',
       click: () => {
-        (app as any).isQuiting = true
+        isQuiting = true
         app.quit()
       }
     }
@@ -80,7 +85,7 @@ const createTray = () => {
   })
 }
 
-ipcMain.handle('set-always-on-top', (_: any, alwaysOnTop: boolean) => {
+ipcMain.handle('set-always-on-top', (_, alwaysOnTop: boolean) => {
   mainWindow?.setAlwaysOnTop(alwaysOnTop)
 })
 
@@ -89,7 +94,7 @@ ipcMain.handle('minimize-to-tray', () => {
 })
 
 ipcMain.handle('close-app', () => {
-  (app as any).isQuiting = true
+  isQuiting = true
   app.quit()
 })
 

@@ -2,41 +2,20 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import electron from 'vite-plugin-electron'
 import renderer from 'vite-plugin-electron-renderer'
-import { spawn } from 'child_process'
-
-let electronProcess = null
 
 export default defineConfig({
   plugins: [
     vue(),
     electron([
       {
-        entry: 'electron/main.mjs',
-        onstart(options) {
-          if (options.startup) {
-            // 启动 Electron 进程
-            if (electronProcess) {
-              electronProcess.kill()
-            }
-            electronProcess = spawn('npx', ['electron', 'dist-electron/main.mjs'], {
-              stdio: 'inherit',
-              shell: true,
-              env: {
-                ...process.env,
-                VITE_DEV_SERVER_URL: 'http://localhost:5173/'
-              }
-            })
-          } else {
-            options.reload()
-          }
-        },
+        entry: 'electron/main.ts',
         vite: {
           build: {
             sourcemap: true,
             minify: false,
             outDir: 'dist-electron',
             lib: {
-              entry: 'electron/main.mjs',
+              entry: 'electron/main.ts',
               formats: ['es'],
               fileName: () => 'main.mjs'
             },
@@ -47,17 +26,14 @@ export default defineConfig({
         }
       },
       {
-        entry: 'electron/preload.mjs',
-        onstart(options) {
-          options.reload()
-        },
+        entry: 'electron/preload.ts',
         vite: {
           build: {
             sourcemap: true,
             minify: false,
             outDir: 'dist-electron',
             lib: {
-              entry: 'electron/preload.mjs',
+              entry: 'electron/preload.ts',
               formats: ['cjs'],
               fileName: () => 'preload.js'
             },
@@ -72,5 +48,8 @@ export default defineConfig({
   ],
   build: {
     outDir: 'dist'
+  },
+  server: {
+    port: 5173
   }
 })
