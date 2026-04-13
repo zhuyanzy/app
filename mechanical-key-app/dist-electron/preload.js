@@ -1,8 +1,9 @@
-import { contextBridge, ipcRenderer } from "electron";
-contextBridge.exposeInMainWorld("electronAPI", {
-  setAlwaysOnTop: (alwaysOnTop) => ipcRenderer.invoke("set-always-on-top", alwaysOnTop),
-  minimizeToTray: () => ipcRenderer.invoke("minimize-to-tray"),
-  closeApp: () => ipcRenderer.invoke("close-app")
+"use strict";
+const electron = require("electron");
+electron.contextBridge.exposeInMainWorld("electronAPI", {
+  setAlwaysOnTop: (alwaysOnTop) => electron.ipcRenderer.invoke("set-always-on-top", alwaysOnTop),
+  minimizeToTray: () => electron.ipcRenderer.invoke("minimize-to-tray"),
+  minimizeWindow: () => electron.ipcRenderer.invoke("minimize-window"),
+  closeApp: () => electron.ipcRenderer.invoke("close-app")
 });
 //# sourceMappingURL=preload.js.map
- sourceMappingURL=preload.js.map
