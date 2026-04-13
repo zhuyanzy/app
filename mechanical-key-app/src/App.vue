@@ -139,24 +139,37 @@ const removeFloatingText = (id: number) => {
   }
 }
 
-// 最小化到托盘
+// 检查是否在 Electron 环境
+const isElectron = () => {
+  return typeof window !== 'undefined' && typeof window.electronAPI !== 'undefined'
+}
+
+// 最小化窗口
 const minimizeToTray = () => {
-  if (window.electronAPI) {
-    window.electronAPI.minimizeToTray()
+  if (isElectron()) {
+    window.electronAPI!.minimizeWindow()
+  } else {
+    console.log('最小化窗口（浏览器环境不支持）')
+    alert('最小化功能需要在 Electron 环境中运行')
   }
 }
 
 // 关闭应用
 const closeApp = () => {
-  if (window.electronAPI) {
-    window.electronAPI.closeApp()
+  if (isElectron()) {
+    window.electronAPI!.closeApp()
+  } else {
+    console.log('关闭应用（浏览器环境不支持）')
+    window.close()
   }
 }
 
 // 监听置顶设置
 watch(() => settings.alwaysOnTop, (value) => {
-  if (window.electronAPI) {
-    window.electronAPI.setAlwaysOnTop(value)
+  if (isElectron()) {
+    window.electronAPI!.setAlwaysOnTop(value)
+  } else {
+    console.log(`置顶设置: ${value}（浏览器环境不支持）`)
   }
 })
 </script>

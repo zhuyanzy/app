@@ -79,6 +79,9 @@ ipcMain.handle("set-always-on-top", (_, alwaysOnTop) => {
 ipcMain.handle("minimize-to-tray", () => {
   mainWindow == null ? void 0 : mainWindow.hide();
 });
+ipcMain.handle("minimize-window", () => {
+  mainWindow == null ? void 0 : mainWindow.minimize();
+});
 ipcMain.handle("close-app", () => {
   app.isQuiting = true;
   app.quit();

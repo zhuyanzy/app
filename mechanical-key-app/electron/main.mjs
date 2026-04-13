@@ -92,6 +92,10 @@ ipcMain.handle('minimize-to-tray', () => {
   mainWindow?.hide()
 })
 
+ipcMain.handle('minimize-window', () => {
+  mainWindow?.minimize()
+})
+
 ipcMain.handle('close-app', () => {
   app.isQuiting = true
   app.quit()
