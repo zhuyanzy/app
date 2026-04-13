@@ -76,6 +76,9 @@ const createTray = () => {
 ipcMain.handle("set-always-on-top", (_, alwaysOnTop) => {
   mainWindow == null ? void 0 : mainWindow.setAlwaysOnTop(alwaysOnTop);
 });
+ipcMain.handle("minimize-window", () => {
+  mainWindow == null ? void 0 : mainWindow.minimize();
+});
 ipcMain.handle("minimize-to-tray", () => {
   mainWindow == null ? void 0 : mainWindow.hide();
 });

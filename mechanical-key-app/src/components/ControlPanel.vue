@@ -138,6 +138,7 @@ const closeApp = () => {
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  -webkit-app-region: no-drag;
 }
 
 .toggle-track {
@@ -209,6 +210,7 @@ const closeApp = () => {
   box-shadow: 
     0 4px 6px rgba(0,0,0,0.3),
     inset 0 1px 2px rgba(255,255,255,0.1);
+  -webkit-app-region: no-drag;
 }
 
 .industrial-btn:hover {

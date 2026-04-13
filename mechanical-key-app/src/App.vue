@@ -139,10 +139,10 @@ const removeFloatingText = (id: number) => {
   }
 }
 
-// 最小化到托盘
+// 最小化窗口
 const minimizeToTray = () => {
   if (window.electronAPI) {
-    window.electronAPI.minimizeToTray()
+    window.electronAPI.minimizeWindow()
   }
 }
 
@@ -187,6 +187,7 @@ watch(() => settings.alwaysOnTop, (value) => {
   flex-direction: column;
   overflow: hidden;
   position: relative;
+  -webkit-app-region: drag;
 }
 
 .industrial-frame::before {

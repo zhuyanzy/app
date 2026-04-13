@@ -4,6 +4,7 @@ declare global {
   interface Window {
     electronAPI?: {
       setAlwaysOnTop: (alwaysOnTop: boolean) => Promise<void>
+      minimizeWindow: () => Promise<void>
       minimizeToTray: () => Promise<void>
       closeApp: () => Promise<void>
     }

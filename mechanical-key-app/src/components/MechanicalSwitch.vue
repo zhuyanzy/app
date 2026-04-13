@@ -290,6 +290,7 @@ const handlePressEnd = () => {
   cursor: pointer;
   transition: transform 0.05s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 20;
+  -webkit-app-region: no-drag;
 }
 
 .switch-stem.pressed {
