@@ -88,6 +88,10 @@ ipcMain.handle('set-always-on-top', (_, alwaysOnTop) => {
   mainWindow?.setAlwaysOnTop(alwaysOnTop)
 })
 
+ipcMain.handle('minimize-window', () => {
+  mainWindow?.minimize()
+})
+
 ipcMain.handle('minimize-to-tray', () => {
   mainWindow?.hide()
 })

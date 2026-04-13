@@ -95,6 +95,7 @@ const ringStyle = computed(() => {
   padding: 20px;
   border-bottom: 2px solid #3a3a4f;
   position: relative;
+  -webkit-app-region: no-drag;
 }
 
 .header-title {
